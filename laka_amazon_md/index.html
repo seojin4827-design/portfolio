@@ -2,6 +2,15 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P9B922Y3V9"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-P9B922Y3V9', { company: 'laka_amazon_md' });
+window.track = function(name, params){ var p = { company: 'laka_amazon_md' }; for (var k in params) p[k] = params[k]; gtag('event', name, p); };
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--
   ▼ 지원 공고별 한 줄 포지셔닝 — 여기만 바꾸면 됩니다.
@@ -1319,6 +1328,26 @@ window.POSITIONING = {
   window.addEventListener('afterprint', () => { document.getElementById('kodeok').open = wasOpen; document.body.classList.remove('printing'); drawLinks(); });
   document.getElementById('printbtn').addEventListener('click', () => window.print());
 }
+</script>
+<script>
+(function(){
+  var T = window.track || function(){};
+  var PNAME = { 'p-cel':'셀트리온', 'p-ms':'미쟝센', 'p-cu':'BGF리테일 CU', 'p-ai':'AI 자동화' };
+  var cur = function(){ return document.querySelector('.proj:not([hidden])'); };
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('button, a'); if (!t) return;
+    if (t.matches('nav [data-target]')) T('tab_view', { tab_name: t.textContent.trim() });
+    else if (t.closest('.ptabs')) T('project_view', { project: t.textContent.trim() });
+    else if (t.closest('.stepper')) { var a = cur(); T('step_view', { project: a ? (PNAME[a.id] || a.id) : '', step: t.textContent.trim(), method: 'stepper' }); }
+    else if (t.matches('.btn3d.next, .btn3d.prev')) setTimeout(function(){ var a = cur(); var b = a && a.querySelector('.stepper [aria-current]'); if (b) T('step_view', { project: PNAME[a.id] || a.id, step: b.textContent.trim(), method: 'button' }); }, 0);
+    else if (t.matches('.kw [data-go], .sns-cta')) T('project_view', { project: t.textContent.trim(), method: 'shortcut' });
+    if (t.matches('.copy')) T('contact_click', { contact_type: /@/.test(t.dataset.copy || '') ? 'email_copy' : 'phone_copy' });
+    else if (t.matches('a[href^="mailto:"]')) T('contact_click', { contact_type: 'email_link' });
+    else if (t.matches('a[href^="http"]')) T('contact_click', { contact_type: 'external_link', link_url: t.href });
+  }, true);
+  var k = document.getElementById('kodeok');
+  if (k) k.addEventListener('toggle', function(){ if (k.open) T('tab_view', { tab_name: '코덕' }); });
+})();
 </script>
 </body>
 </html>
